@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="NearChat — Discover and chat with people nearby. Register with your mobile, find users within 50km, and start conversations.">
+  <title>NearChat — Nearby Messaging</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Background Orbs -->
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<div id="app">
+
+  <!-- ═══════════ SCREEN: Welcome / Login ═══════════ -->
+  <div id="screen-login" class="screen active">
+    <div class="auth-container">
+      <div class="auth-logo">💬</div>
+      <h1 class="auth-title">NearChat</h1>
+      <p class="auth-subtitle">Discover people nearby and start chatting instantly</p>
+
+      <div class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="login-username">Username</label>
+          <input type="text" id="login-username" class="form-input" placeholder="Enter your username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input type="password" id="login-password" class="form-input" placeholder="Enter your password" autocomplete="current-password">
+        </div>
+        <button id="btn-login" class="btn btn-primary" onclick="handleLogin()">
+          <span>Sign In</span>
+        </button>
+
+        <div class="divider">or</div>
+
+        <button class="btn btn-secondary" onclick="showScreen('screen-register-phone')">
+          <span>📱</span>
+          <span>Register with Mobile Number</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCREEN: Register Phone ═══════════ -->
+  <div id="screen-register-phone" class="screen">
+    <div class="auth-container">
+      <div class="auth-logo">📱</div>
+      <h1 class="auth-title">Register</h1>
+      <p class="auth-subtitle">Enter your mobile number to receive a verification code</p>
+
+      <div class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="reg-mobile">Mobile Number</label>
+          <input type="tel" id="reg-mobile" class="form-input" placeholder="+91 9876543210" autocomplete="tel">
+        </div>
+        <button id="btn-send-otp" class="btn btn-primary" onclick="handleSendOTP()">
+          <span>Send OTP</span>
+        </button>
+
+        <div class="otp-demo-notice">
+          🔑 <strong>Demo Mode:</strong> The OTP will be shown in a notification for testing purposes.
+        </div>
+
+        <button class="btn-text" onclick="showScreen('screen-login')" style="margin-top:16px; width:100%; text-align:center;">
+          ← Back to Login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCREEN: OTP Verification ═══════════ -->
+  <div id="screen-otp" class="screen">
+    <div class="auth-container">
+      <div class="auth-logo">🔐</div>
+      <h1 class="auth-title">Verify OTP</h1>
+      <p class="auth-subtitle" id="otp-subtitle">Enter the 6-digit code sent to your mobile</p>
+
+      <div class="auth-form">
+        <div class="otp-wrapper" id="otp-wrapper">
+          <input type="text" class="otp-input" maxlength="1" data-index="0" inputmode="numeric">
+          <input type="text" class="otp-input" maxlength="1" data-index="1" inputmode="numeric">
+          <input type="text" class="otp-input" maxlength="1" data-index="2" inputmode="numeric">
+          <input type="text" class="otp-input" maxlength="1" data-index="3" inputmode="numeric">
+          <input type="text" class="otp-input" maxlength="1" data-index="4" inputmode="numeric">
+          <input type="text" class="otp-input" maxlength="1" data-index="5" inputmode="numeric">
+        </div>
+        <button id="btn-verify-otp" class="btn btn-primary" onclick="handleVerifyOTP()">
+          <span>Verify Code</span>
+        </button>
+
+        <button class="btn-text" onclick="handleSendOTP()" style="margin-top:12px; width:100%; text-align:center;">
+          Resend OTP
+        </button>
+        <button class="btn-text" onclick="showScreen('screen-register-phone')" style="width:100%; text-align:center;">
+          ← Change Number
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCREEN: Complete Registration ═══════════ -->
+  <div id="screen-register-complete" class="screen">
+    <div class="auth-container">
+      <div class="auth-logo">✨</div>
+      <h1 class="auth-title">Almost Done!</h1>
+      <p class="auth-subtitle">Create your username and password to complete registration</p>
+
+      <div class="auth-form">
+        <div class="form-group">
+          <label class="form-label" for="reg-display-name">Display Name</label>
+          <input type="text" id="reg-display-name" class="form-input" placeholder="Your name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Username</label>
+          <input type="text" id="reg-username" class="form-input" placeholder="Choose a username" autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password</label>
+          <input type="password" id="reg-password" class="form-input" placeholder="Min 6 characters" autocomplete="new-password">
+        </div>
+        <button id="btn-register" class="btn btn-primary" onclick="handleCompleteRegistration()">
+          <span>Create Account</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCREEN: Nearby Users (Main) ═══════════ -->
+  <div id="screen-nearby" class="screen">
+    <header class="app-header">
+      <h1 class="header-title">NearChat</h1>
+      <div class="header-actions">
+        <button class="header-btn" onclick="refreshNearbyUsers()" title="Refresh">🔄</button>
+      </div>
+    </header>
+    <div class="screen-content">
+      <div class="refresh-bar">
+        <div class="section-title">
+          <span class="pulse-dot"></span>
+          People Nearby
+        </div>
+        <span id="nearby-radius" style="font-size:12px; color:var(--text-muted)">Within 50 km</span>
+      </div>
+      <div id="nearby-users-list">
+        <div class="loading-spinner">
+          <div class="spinner-ring"></div>
+          <span style="color:var(--text-secondary); font-size:14px;">Finding people nearby...</span>
+        </div>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="switchTab('nearby')" id="tab-nearby">
+        <span class="nav-icon">📍</span>
+        Nearby
+      </button>
+      <button class="nav-item" onclick="switchTab('chats')" id="tab-chats">
+        <span class="nav-icon">💬</span>
+        Chats
+      </button>
+      <button class="nav-item" onclick="switchTab('profile')" id="tab-profile">
+        <span class="nav-icon">👤</span>
+        Profile
+      </button>
+    </nav>
+  </div>
+
+  <!-- ═══════════ SCREEN: Chats List ═══════════ -->
+  <div id="screen-chats" class="screen">
+    <header class="app-header">
+      <h1 class="header-title">Messages</h1>
+    </header>
+    <div class="screen-content">
+      <div id="conversations-list">
+        <div class="empty-state">
+          <div class="empty-state-icon">💬</div>
+          <h3 class="empty-state-title">No conversations yet</h3>
+          <p class="empty-state-text">Find people nearby and start a conversation!</p>
+        </div>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="switchTab('nearby')" id="tab-nearby-2">
+        <span class="nav-icon">📍</span>
+        Nearby
+      </button>
+      <button class="nav-item active" onclick="switchTab('chats')" id="tab-chats-2">
+        <span class="nav-icon">💬</span>
+        Chats
+      </button>
+      <button class="nav-item" onclick="switchTab('profile')" id="tab-profile-2">
+        <span class="nav-icon">👤</span>
+        Profile
+      </button>
+    </nav>
+  </div>
+
+  <!-- ═══════════ SCREEN: Profile ═══════════ -->
+  <div id="screen-profile" class="screen">
+    <header class="app-header">
+      <h1 class="header-title">Profile</h1>
+    </header>
+    <div class="screen-content">
+      <div class="profile-card" id="profile-card">
+        <div class="profile-avatar-large" id="profile-avatar" style="background: #6C63FF;">?</div>
+        <div class="profile-name" id="profile-name">Loading...</div>
+        <div class="profile-username" id="profile-username">@username</div>
+        <div class="profile-mobile" id="profile-mobile">+91 ****</div>
+      </div>
+
+      <div class="menu-item" onclick="updateLocation()">
+        <span class="menu-icon">📍</span>
+        <span class="menu-label">Update Location</span>
+        <span class="menu-arrow">›</span>
+      </div>
+      <div class="menu-item" onclick="handleLogout()">
+        <span class="menu-icon">🚪</span>
+        <span class="menu-label">Sign Out</span>
+        <span class="menu-arrow">›</span>
+      </div>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="switchTab('nearby')" id="tab-nearby-3">
+        <span class="nav-icon">📍</span>
+        Nearby
+      </button>
+      <button class="nav-item" onclick="switchTab('chats')" id="tab-chats-3">
+        <span class="nav-icon">💬</span>
+        Chats
+      </button>
+      <button class="nav-item active" onclick="switchTab('profile')" id="tab-profile-3">
+        <span class="nav-icon">👤</span>
+        Profile
+      </button>
+    </nav>
+  </div>
+
+  <!-- ═══════════ SCREEN: Chat Conversation ═══════════ -->
+  <div id="screen-chat" class="screen">
+    <div class="chat-header">
+      <button class="header-back" onclick="goBackFromChat()">←</button>
+      <div class="user-avatar" id="chat-avatar" style="background: #6C63FF;">?</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name" id="chat-user-name">User</div>
+        <div class="chat-header-status" id="chat-user-status">Offline</div>
+      </div>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <!-- Messages populated by JS -->
+    </div>
+    <div class="typing-indicator" id="typing-indicator">
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+      <div class="typing-dot"></div>
+    </div>
+    <div class="chat-input-bar">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Type a message..." autocomplete="off">
+      <button class="chat-send-btn" id="btn-send-message" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+
+  <!-- ═══════════ SCREEN: Location Permission ═══════════ -->
+  <div id="screen-location" class="screen">
+    <div class="location-prompt">
+      <div class="location-icon">📍</div>
+      <h3>Enable Location</h3>
+      <p>NearChat needs your location to find people nearby within 50 km. Your location is only used to calculate distances.</p>
+      <button class="btn btn-primary" onclick="requestLocation()" style="max-width:280px;">
+        <span>Allow Location Access</span>
+      </button>
+      <button class="btn-text" onclick="skipLocation()" style="margin-top:12px;">
+        Skip for now
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

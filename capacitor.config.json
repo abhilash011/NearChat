@@ -1,0 +1,12 @@
+{
+  "appId": "com.nearchat.app",
+  "appName": "NearChat",
+  "webDir": "public",
+  "server": {
+    "url": "https://nearchat-production.up.railway.app",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

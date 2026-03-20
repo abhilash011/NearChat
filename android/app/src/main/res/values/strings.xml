@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NearChat</string>
+    <string name="title_activity_main">NearChat</string>
+    <string name="package_name">com.nearchat.app</string>
+    <string name="custom_url_scheme">com.nearchat.app</string>
+</resources>

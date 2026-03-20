@@ -1,0 +1,211 @@
+{
+  "users": [
+    {
+      "id": "527f2ef0-b740-43e3-b8b5-faf84edb24a8",
+      "mobile": "9876543210",
+      "username": "testuser1",
+      "password_hash": "$2a$10$cJCLLB3iV9rA.zQUUdethe7P2kjXIDQaQxCD.ojdiKblU0Z2vWKTC",
+      "display_name": "Test User",
+      "avatar_color": "#6A82FB",
+      "lat": 0,
+      "lng": 0,
+      "is_online": false,
+      "last_seen": "2026-03-19T12:12:18.567Z",
+      "created_at": "2026-03-19T12:09:51.264Z"
+    },
+    {
+      "id": "dc6764e1-8f42-4f4b-85f7-5d7909e4f61f",
+      "mobile": "9876543211",
+      "username": "testuser2",
+      "password_hash": "$2a$10$X4ESpPD//YssQ5pCli3RaeT2O6wWsQiFlCo8AUhIilVWC/oit1Gvy",
+      "display_name": "Test User",
+      "avatar_color": "#F7971E",
+      "lat": 0,
+      "lng": 0,
+      "is_online": true,
+      "last_seen": "2026-03-19T13:41:28.937Z",
+      "created_at": "2026-03-19T12:13:21.177Z"
+    },
+    {
+      "id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "mobile": "8459913724",
+      "username": "karan",
+      "password_hash": "$2a$10$OQaO2YUcymgi6nwCsNYNSOzOJu1ikLUYbtLYdL9Z3jmkmFtQp0Mz6",
+      "display_name": "karan Patil",
+      "avatar_color": "#FF6584",
+      "lat": 18.5433758,
+      "lng": 73.7906875,
+      "is_online": true,
+      "last_seen": "2026-03-19T14:19:38.741Z",
+      "created_at": "2026-03-19T13:41:58.067Z"
+    },
+    {
+      "id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "mobile": "+919370769969",
+      "username": "abhi",
+      "password_hash": "$2a$10$E7ayMBCqMH7uKbE.XF7.DuA.N0DV3eV4EMbEJWM0CPs2QAS2LdfWO",
+      "display_name": "Abhilash Mahamuni",
+      "avatar_color": "#F7971E",
+      "lat": 18.5433736,
+      "lng": 73.7906904,
+      "is_online": false,
+      "last_seen": "2026-03-19T14:08:33.426Z",
+      "created_at": "2026-03-19T13:53:27.250Z"
+    }
+  ],
+  "otps": [
+    {
+      "mobile": "9876543210",
+      "otp_code": "202516",
+      "expires_at": "2026-03-19T12:16:48.250Z",
+      "verified": true,
+      "id": 3
+    },
+    {
+      "mobile": "98765432109876543210",
+      "otp_code": "488007",
+      "expires_at": "2026-03-19T12:17:50.020Z",
+      "verified": false,
+      "id": 4
+    },
+    {
+      "mobile": "9876543211",
+      "otp_code": "472012",
+      "expires_at": "2026-03-19T12:18:13.251Z",
+      "verified": true,
+      "id": 5
+    },
+    {
+      "mobile": "8459913724",
+      "otp_code": "474131",
+      "expires_at": "2026-03-19T13:46:51.078Z",
+      "verified": true,
+      "id": 6
+    },
+    {
+      "mobile": "+919370769969",
+      "otp_code": "192388",
+      "expires_at": "2026-03-19T13:58:18.130Z",
+      "verified": true,
+      "id": 8
+    }
+  ],
+  "messages": [
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "Hi",
+      "timestamp": "2026-03-19T13:53:54.606Z",
+      "is_read": true,
+      "id": 1
+    },
+    {
+      "sender_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "receiver_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "content": "Hi",
+      "timestamp": "2026-03-19T13:53:55.709Z",
+      "is_read": true,
+      "id": 2
+    },
+    {
+      "sender_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "receiver_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "content": "Kya chal raha hai",
+      "timestamp": "2026-03-19T13:54:10.888Z",
+      "is_read": true,
+      "id": 3
+    },
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "Oye kidda",
+      "timestamp": "2026-03-19T13:54:23.866Z",
+      "is_read": true,
+      "id": 4
+    },
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "Hi",
+      "timestamp": "2026-03-19T13:56:27.549Z",
+      "is_read": true,
+      "id": 5
+    },
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "🐕",
+      "timestamp": "2026-03-19T13:58:48.194Z",
+      "is_read": true,
+      "id": 6
+    },
+    {
+      "sender_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "receiver_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "content": "Kasla kida",
+      "timestamp": "2026-03-19T13:58:52.062Z",
+      "is_read": true,
+      "id": 7
+    },
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "Bol ki",
+      "timestamp": "2026-03-19T14:04:47.611Z",
+      "is_read": true,
+      "id": 8
+    },
+    {
+      "sender_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "receiver_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "content": "Ha",
+      "timestamp": "2026-03-19T14:04:51.104Z",
+      "is_read": true,
+      "id": 9
+    },
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "Happy gudi padwa",
+      "timestamp": "2026-03-19T14:04:58.690Z",
+      "is_read": true,
+      "id": 10
+    },
+    {
+      "sender_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "receiver_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "content": "Happy Gudhi Padwa",
+      "timestamp": "2026-03-19T14:05:11.143Z",
+      "is_read": true,
+      "id": 11
+    },
+    {
+      "sender_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "receiver_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "content": "☺️",
+      "timestamp": "2026-03-19T14:05:19.566Z",
+      "is_read": true,
+      "id": 12
+    },
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "तूळ",
+      "timestamp": "2026-03-19T14:06:10.115Z",
+      "is_read": true,
+      "id": 13
+    },
+    {
+      "sender_id": "e8832743-4e15-4e26-9cda-e1d2846bd1e7",
+      "receiver_id": "7c3e1878-09bc-49c4-8593-8ec20675dbf5",
+      "content": "शुभेच्छा देण्यासाठी आपण तुम्हाला सांगू इच्छित",
+      "timestamp": "2026-03-19T14:07:06.839Z",
+      "is_read": true,
+      "id": 14
+    }
+  ],
+  "_counters": {
+    "otp": 8,
+    "message": 14
+  }
+}
